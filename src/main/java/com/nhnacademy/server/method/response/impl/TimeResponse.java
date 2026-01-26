@@ -17,6 +17,8 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
+import java.util.Objects;
 
 public class TimeResponse implements Response {
 
@@ -30,13 +32,20 @@ public class TimeResponse implements Response {
     @Override
     public String execute(String value) {
         //TODO#1 LocalDateTime을 이용해서 현재 시간을 설정하세요.
-        LocalDateTime now = null;
+        LocalDateTime now = LocalDateTime.now();
 
         //TODO#2 value(date format) "" or null 이면 DEFAULT_DATETIME_FORMAT 으로 반환 합니다.
-
+        if(value == null || value.trim().isEmpty()) {
+            return now.format(DateTimeFormatter.ofPattern(DEFAULT_DATETIME_FORMAT));
+        }
 
         //TODO#3  value(date format) 의해서 formatting 하는 과정에서 value의 형식이 잘못 되었 다면 DEFAULT_DATETIME_FORMAT 으로 반환 합니다.
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(value);
+            return now.format(formatter);
+        } catch (IllegalArgumentException e) {
+            return now.format(DateTimeFormatter.ofPattern(DEFAULT_DATETIME_FORMAT));
+        }
 
-        return null;
     }
 }
