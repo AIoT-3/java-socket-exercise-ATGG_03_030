@@ -22,6 +22,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.lang.reflect.Method;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -65,8 +66,7 @@ public class MessageServer implements Runnable {
                 while ((recvMessage = clientIn.readLine()) != null) {
                     System.out.println("[server]recv-message:" + recvMessage);
                     // TODO#1-10 MethodParser를 이용해서 recvMessage를 파싱 합니다.
-
-                    MethodParser.MethodAndValue methodAndValue = null;
+                    MethodParser.MethodAndValue methodAndValue = MethodParser.parse(recvMessage);
 
                     log.debug("method:{},value:{}", methodAndValue.getMethod(), methodAndValue.getValue());
 
@@ -74,13 +74,19 @@ public class MessageServer implements Runnable {
                     // 얻습니다.
                     Response response = null;
 
+                    try {
+                        response = ResponseFactory.getResponse(methodAndValue.getMethod());
+                    } catch (ResponseNotFoundException re) {
+                        log.debug("response not found : {}", re.getMessage());
+                    }
+
                     String sendMessage;
                     if (Objects.nonNull(response)) {
                         // TODO#1-12 methodAndValue.getValue() 이용해서 response를 실행 합니다.
-                        sendMessage = null;
+                        sendMessage = response.execute(methodAndValue.getValue());
                     } else {
                         // TODO#1-13 response가 null 이면 sendMessage를 "{echo} method not found" 로 설정 합니다.
-                        sendMessage = "something";
+                        sendMessage = String.format("{%s} method not found", methodAndValue.getMethod());
                     }
                     out.println(sendMessage);
                     out.flush();
