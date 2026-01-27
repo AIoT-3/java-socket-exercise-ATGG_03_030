@@ -60,6 +60,28 @@ public class PortResponse implements Response {
         */
 
         StringBuilder sb = new StringBuilder();
+        try {
+            Process process = Runtime.getRuntime().exec("lsof -n -i");
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            String line;
+            
+            while((line = bufferedReader.readLine()) != null) {
+                if(line.contains("LISTEN")) {
+                    String[] tokens = line.trim().split("\\s+");
+                    String protocol = tokens[7];
+                    String port = tokens[8];
+                    String result = String.format("%s %s %s", protocol, port, System.lineSeparator());
+                    log.debug("result:{}", result);
+                    if (StringUtils.isEmpty(value)) {
+                        sb.append(result);
+                    } else if (StringUtils.isNotEmpty(value) && port.contains(value)) {
+                        sb.append(result);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         return sb.toString();
     }
