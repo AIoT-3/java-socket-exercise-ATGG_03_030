@@ -19,7 +19,7 @@ import java.util.Objects;
 
 public class Session {
     //TODO#2-1 current thread에서 사용하고 있는 client Socket을 저장하기 위해서 currentSocketLocal 변수를 초기화 합니다.
-    private static final ThreadLocal<Socket> currentSocketLocal = null;
+    private static final ThreadLocal<Socket> currentSocketLocal = ;
 
     //TODO#2-2 current thread의 client id를 저장하기 위해서 currentIdLocal 변수를 초기화 합니다.
     private static final ThreadLocal<String> currentIdLocal = null;
