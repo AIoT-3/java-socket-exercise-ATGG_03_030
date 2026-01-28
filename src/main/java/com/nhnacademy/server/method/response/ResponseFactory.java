@@ -17,6 +17,7 @@ import com.nhnacademy.server.method.response.impl.EchoResponse;
 import com.nhnacademy.server.method.response.impl.LoginResponse;
 import com.nhnacademy.server.method.response.impl.PortResponse;
 import com.nhnacademy.server.method.response.impl.TimeResponse;
+import lombok.extern.java.Log;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
@@ -29,7 +30,7 @@ public class ResponseFactory {
         add(new PortResponse());
         add(new TimeResponse());
         //TODO#5-1 LoginResponse() 추가
-
+        add(new LoginResponse());
     }};
 
     public static Response getResponse(String method){
